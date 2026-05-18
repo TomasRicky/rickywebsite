@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JRMSU Clinic Online Appointment System</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#b8bbc0;
+    color:#222;
+}
+
+header{
+    background:linear-gradient(135deg,#008080,#004d4d);
+    color:white;
+    padding:30px;
+    text-align:center;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+header h1{
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+header p{
+    font-size:18px;
+    opacity:0.9;
+}
+
+nav{
+    background:white;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    padding:15px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+nav a{
+    text-decoration:none;
+    color:#008080;
+    font-weight:bold;
+    padding:10px 18px;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+nav a:hover,
+nav a.active{
+    background:#008080;
+    color:white;
+}
+
+.page{
+    display:none;
+    padding:40px 20px;
+    animation:fade 0.5s;
+}
+
+.page.active{
+    display:block;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.hero{
+    height:350px;
+    background:
+    linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)),
+    url('https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?q=80&w=1200&auto=format&fit=crop');
+    background-size:cover;
+    background-position:center;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+    margin-bottom:40px;
+}
+
+.hero h2{
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:20px;
+}
+
+.section{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    margin-bottom:30px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+    margin-top:20px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    transition:0.4s;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card-content h3{
+    color:#008080;
+    margin-bottom:10px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:20px;
+}
+
+th{
+    background:#008080;
+    color:white;
+}
+
+th,td{
+    border:1px solid #ccc;
+    padding:15px;
+    text-align:left;
+}
+
+tr:nth-child(even){
+    background:#dff7f7;
+}
+
+ul,ol{
+    margin-left:25px;
+    line-height:2;
+}
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:20px;
+}
+
+.gallery img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    border-radius:15px;
+    transition:0.4s;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.gallery img:hover{
+    transform:scale(1.03);
+}
+
+footer{
+    background:#004d4d;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+}
+
+@media(max-width:768px){
+
+.hero h2{
+    font-size:35px;
+}
+
+header h1{
+    font-size:28px;
+}
+
+nav{
+    flex-wrap:wrap;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>JRMSU Clinic Online Appointment System</h1>
+    <p>Usability Evaluation and System Analysis</p>
+</header>
+
+<nav>
+    <a href="#" class="active" onclick="showPage('overview', this)">Overview</a>
+    <a href="#" onclick="showPage('process', this)">Process</a>
+    <a href="#" onclick="showPage('evaluation', this)">Evaluation</a>
+    <a href="#" onclick="showPage('preview', this)">Preview</a>
+    <a href="#" onclick="showPage('contact', this)">Contact</a>
+</nav>
+
+<div id="overview" class="page active">
+
+<div class="hero">
+<div>
+<h2>Modern Clinic Appointment System</h2>
+<p>Easy, Fast, and Convenient Appointment Booking</p>
+</div>
+</div>
+
+<div class="section">
+<h2>Project Overview</h2>
+<br>
+<p>
+The JRMSU Clinic Online Appointment System is designed to improve clinic services
+through digital appointment scheduling and health record management. The system
+helps students and staff quickly book appointments while reducing waiting time.
+</p>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1000&auto=format&fit=crop">
+<div class="card-content">
+<h3>User Friendly</h3>
+<p>
+Simple and modern interface for students and clinic staff.
+</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1584515933487-779824d29309?q=80&w=1000&auto=format&fit=crop">
+<div class="card-content">
+<h3>Online Scheduling</h3>
+<p>
+Appointments can be booked anytime using any device.
+</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?q=80&w=1000&auto=format&fit=crop">
+<div class="card-content">
+<h3>Efficient Service</h3>
+<p>
+Improves clinic workflow and appointment management.
+</p>
+</div>
+</div>
+
+</div>
+</div>
+
+<div id="process" class="page">
+
+<div class="section">
+<h2>System Process</h2>
+<br>
+
+<ol>
+<li>User creates an account or logs in</li>
+<li>Select preferred appointment date</li>
+<li>Choose clinic service needed</li>
+<li>Fill-up personal health details</li>
+<li>Submit appointment request</li>
+<li>Receive appointment confirmation</li>
+<li>Visit clinic on scheduled appointment</li>
+</ol>
+
+</div>
+
+<div class="cards">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1581595219315-a187dd40c322?q=80&w=1000&auto=format&fit=crop">
+<div class="card-content">
+<h3>Step 1</h3>
+<p>Secure login authentication for users.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1576671081837-49000212a370?q=80&w=1000&auto=format&fit=crop">
+<div class="card-content">
+<h3>Step 2</h3>
+<p>Select available clinic schedules easily.</p>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1580281657527-47f249e8f4df?q=80&w=1000&auto=format&fit=crop">
+<div class="card-content">
+<h3>Step 3</h3>
+<p>Receive notifications and appointment updates.</p>
+</div>
+</div>
+
+</div>
+</div>
+
+<div id="evaluation" class="page">
+
+<div class="section">
+<h2>Usability Evaluation Results</h2>
+
+<table>
+
+<tr>
+<th>Criteria</th>
+<th>Description</th>
+<th>Rating</th>
+</tr>
+
+<tr>
+<td>Effectiveness</td>
+<td>Tasks are completed successfully</td>
+<td>Excellent</td>
+</tr>
+
+<tr>
+<td>Efficiency</td>
+<td>System processes appointments quickly</td>
+<td>Very Good</td>
+</tr>
+
+<tr>
+<td>Satisfaction</td>
+<td>User experience satisfaction level</td>
+<td>High</td>
+</tr>
+
+<tr>
+<td>Accessibility</td>
+<td>Accessible using phones and computers</td>
+<td>Excellent</td>
+</tr>
+
+<tr>
+<td>Security</td>
+<td>User data and records are protected</td>
+<td>Very Good</td>
+</tr>
+
+</table>
+
+</div>
+
+<div class="section">
+<h2>Recommendations</h2>
+
+<br>
+
+<ul>
+<li>Add SMS notifications</li>
+<li>Improve mobile responsiveness</li>
+<li>Add online consultation feature</li>
+<li>Improve loading speed</li>
+<li>Enhance security system</li>
+</ul>
+
+</div>
+
+</div>
+
+<div id="preview" class="page">
+
+<div class="section">
+<h2>System Preview Gallery</h2>
+<br>
+
+<div class="gallery">
+
+<img src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?q=80&w=1000&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=1000&auto=format&fit=crop">
+
+<img src="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?q=80&w=1000&auto=format&fit=crop">
+
+</div>
+
+</div>
+
+</div>
+
+<div id="contact" class="page">
+
+<div class="section">
+<h2>Contact Information</h2>
+<br>
+
+<p><strong>Clinic Name:</strong> JRMSU Clinic</p>
+<p><strong>Email:</strong> jrmsuclinic@gmail.com</p>
+<p><strong>Phone:</strong> +63 912 345 6789</p>
+<p><strong>Office Hours:</strong> Monday - Friday | 8:00 AM - 5:00 PM</p>
+<p><strong>Location:</strong> JRMSU Main Campus Clinic</p>
+
+</div>
+
+<div class="section">
+<h2>Emergency Contact</h2>
+<br>
+
+<p>
+For urgent medical concerns, students may directly visit the clinic
+or contact the clinic hotline for immediate assistance.
+</p>
+
+</div>
+
+</div>
+
+<footer>
+<p>&copy; 2026 JRMSU Clinic Online Appointment System</p>
+</footer>
+
+<script>
+function showPage(pageId, element){
+
+    const pages = document.querySelectorAll(".page");
+    pages.forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    const links = document.querySelectorAll("nav a");
+    links.forEach(link => {
+        link.classList.remove("active");
+    });
+
+    element.classList.add("active");
+}
+</script>
+
+</body>
+</html>
